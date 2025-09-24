@@ -1,16 +1,18 @@
+[☕ Support the project on BuyMeACoffee](https://buymeacoffee.com/dyna_mite)
+
 # IO-Homecontrol ESP32 Project – Help & Getting Started
 
 Welcome to the **IO-Homecontrol ESP32 project**!  
-This project enables control of Somfy IO screens, shutters, and blinds using an ESP32 combined with an SX1276 LoRa module. Integration with **Home Assistant** is possible via MQTT.
+This project enables you to control Somfy IO screens, shutters, and blinds using an ESP32 combined with an SX1276 LoRa module. Integration with **Home Assistant** is possible via MQTT.
 
-This page collects community (Discord/GitHub) experiences and tips to help you get started quickly.
+This page collects experiences and tips from the community (Discord/GitHub) to help you get started quickly.
 
 ---
 
 ## 🚀 Quick Start
 
 1. **Hardware**: use an ESP32 with **SX1276 (868 MHz)**, e.g. *Heltec WiFi LoRa V2*, *LilyGo T3 V1.6.1*, or *Heltec Wireless Bridge*.  
-2. **Flash firmware**: clone the repo and upload using PlatformIO.  
+2. **Flashing firmware**: clone the repo and upload via PlatformIO.  
    ```bash
    git clone https://github.com/rspaargaren/iohomecontrol
    ```
@@ -23,7 +25,7 @@ This page collects community (Discord/GitHub) experiences and tips to help you g
 ## 1. Supported Hardware
 
 The project only works with ESP32 boards featuring an **SX1276 LoRa chip**.  
-❌ Not supported: SX1262 (e.g. Heltec V3), RFXcom 433 MHz modules.
+❌ Not supported: SX1262 (such as Heltec V3), RFXcom 433 MHz modules.
 
 ### Recommended boards
 - **Heltec WiFi LoRa V2 (SX1276, 868 MHz)**  
@@ -31,7 +33,7 @@ The project only works with ESP32 boards featuring an **SX1276 LoRa chip**.
 - **Heltec Wireless Bridge (SX1276, WiFi/Bluetooth/LoRa)**  
 - Alternative: ESP32 + standalone SX1276 module  
 
-> ⚠️ Always select the **868 MHz version** (common in Europe).
+> ⚠️ Always choose the **868 MHz version** (commonly used in Europe).
 
 ---
 
@@ -42,8 +44,8 @@ The project only works with ESP32 boards featuring an **SX1276 LoRa chip**.
 - Computer with:
   - [VS Code](https://code.visualstudio.com/)  
   - [PlatformIO](https://platformio.org/install/ide?install=vscode) plugin  
-- Stable WiFi network  
-- Optional: 3D printed enclosure ([example case](https://www.printables.com/model/797203-heltec-v2-and-v3-meshtastic-lora-case))
+- Stable WiFi  
+- Optional: 3D printed case ([example case](https://www.printables.com/model/797203-heltec-v2-and-v3-meshtastic-lora-case))
 
 ---
 
@@ -57,52 +59,46 @@ The project only works with ESP32 boards featuring an **SX1276 LoRa chip**.
 3. **Check `platformio.ini`** (correct board selection)  
 4. **Flash the firmware to the board**  
    - PlatformIO: *Build* → *Upload*  
-5. **Enter WiFi settings** via the web interface (after first boot)  
+5. **Enter WiFi configuration** via the web interface (after first boot)  
 
 ---
 
 ## 4. Web Interface
 
-After connecting to WiFi, open the ESP32’s IP address to access the web interface.
+After connecting to WiFi, open the ESP32 IP address in your browser, or visit **Miopenio.local**.
 
 ### Features
-- Add, edit, and delete devices (screens/shutters)  
+- Add, edit, and remove devices (screens/shutters)  
 - Pair/unpair screens (LINK/UNLINK)  
-- Add remotes and link them to devices (WIP)  
+- Add **remotes** and link them to devices  
 - Configure **MQTT settings**  
-- Backup/restore configuration (JSON)  
+- **Backup/Restore** configuration (JSON)  
 
 ### Limitations
 - **HTTPS** not supported (too heavy for ESP32)  
-- **No login/authentication** (designed for LAN use only)  
+- **No login** (designed for local LAN use only)  
 
-> Tip: Place the device in a *dedicated IoT VLAN* and restrict access via your router/firewall.
+> Tip: Place the device in a *separate IoT VLAN* and restrict access via your router/firewall.
 
 ---
 
 ## 5. Pairing Screens
 
 1. **Add a new device** in the web interface.  
-2. Put the screen into **pair mode** using the physical remote (small button on the back; the screen will briefly move).  
-3. Run the command in terminal or web interface:  
-   ```bash
-   add XXXX
-   ```
-   where `XXXX` is the ID detected by the ESP32.  
-4. Done – your screen is now paired.
+2. Put your screen in **pair mode** using the physical remote (small button on the back; the screen will briefly move).  
+3. Click the **gear icon** on your new device and pair it. The screen will briefly move again.  
+4. Done – the screen is now paired.
 
 ---
 
 ## 6. Pairing Remotes
 
-Pairing remotes allows Home Assistant to also reflect status changes made with the physical remote.
+Pairing remotes ensures that manual control is also reflected in Home Assistant.
 
 **Steps**  
-1. Press buttons on the physical remote so its **ID** is detected.  
+1. Press a button on the physical remote so its **ID** is detected.  
 2. Add the remote in the web interface.  
-3. Open the **gear icon**, select a **device**, and click **LINK**.  
-
-> ⚠️ The remotes UI is still **WIP**. There may be bugs when saving/deleting or when showing the *device select* list.
+3. Open the **gear icon** on the remote, select a **device**, and click **LINK**.  
 
 ---
 
@@ -111,59 +107,56 @@ Pairing remotes allows Home Assistant to also reflect status changes made with t
 ### Configuring MQTT
 1. Enter **Broker IP**, **Username**, and **Password** in the web interface.  
 2. Default port: **1883**.  
-3. Check broker logs (e.g. Mosquitto in Home Assistant) to verify successful authentication.
+3. Check broker logs (e.g. Mosquitto in Home Assistant) to verify authentication.
 
 ### Known points
-- **Power cycle persistence**: since **WIP (Aug/Sep 2025)**, MQTT username/password are retained after reboot.  
-- **WiFi connection on first boot**: sometimes requires a reset; newer WIP builds improve this.  
-- **State reporting**: When using the physical remote, HA may not update the screen’s position unless the remote is paired.
+- **Power cycle persistence**: since the **WIP (Aug/Sep 2025)** build, MQTT username/password are saved across reboots.  
+- **WiFi connection on first boot**: in some cases the ESP32 only connects after a reset; newer WIP builds improve this.  
+- **Status/position reporting**: When using the physical remote, HA may not always detect the new position immediately; pairing the remote helps.
 
 ### Movement duration (state “opening/closing”)
-- Configure the **movement time** (seconds to open/close) per device in the web interface.  
-- This allows HA to show intermediate states instead of jumping directly to “open/closed”.
+- Set the **movement time** (open/close in seconds) per device via the **gear icon** in the web interface.  
+- This allows HA to show intermediate states instead of jumping directly to “open/closed”.  
 
 ---
 
 ## 8. Known Bugs & WIP
 
-- **MQTT reconnect**: mostly fixed in WIP (Aug/Sep 2025).  
-- **Remote management**: adding/removing and *device select* sometimes buggy.  
+- **MQTT reconnect**: largely fixed in WIP (Aug/Sep 2025).  
+- **Remote management**: adding/removing and *device select* can still be buggy.  
 - **State reporting**: HA may show “open” too quickly; use manual timing per device.  
-- **Security**: no HTTPS/login (by design for local control).  
+- **Security**: no HTTPS/login (deliberate choice for local-only control).  
 
 ---
 
 ## 9. Troubleshooting & Tips
 
-- **Bootloop after flash** → reflash firmware and re-enter WiFi credentials.  
-- **Display / pinout issues** → verify board variant (Heltec vs LilyGo) matches configuration.  
-- **MQTT flapping** (connect/disconnect) → re-save user/password; check broker ACLs and network/VLAN.  
-- **Backup config** before firmware updates: download JSON via web interface.  
-- **Solar screens**: this fork supports **solar-powered screens** better than the original repo.  
+- **Bootloop after flash** → reflash (re-image) and re-enter WiFi settings.  
+- **Display / pinout issues** → check if your board variant (Heltec/LilyGo) matches the configured pins.  
+- **MQTT flapping** (connect/disconnect) → re-save username/password; check broker ACLs and network/VLAN.  
+- **Backup config** before updating firmware: download JSON via the web interface.  
+- **Solar screens**: this fork also supports **solar-powered** screens (better timing than the original repo).  
 
 ---
 
 ## 10. Community & Support
 
-- **Discord**: active community for feedback, help, and beta testing.  
-- **GitHub Issues**: report bugs or feature requests: <https://github.com/rspaargaren/iohomecontrol/issues>  
-- **Beta testers**: open a Discord ticket to gain access to **WIP** builds.  
+- **Discord**: active for feedback, help, and beta testing. <https://discord.gg/DVMYKebZSs>  
+- **GitHub Issues**: report bugs or feature requests via: <https://github.com/rspaargaren/iohomecontrol/issues>  
+- **Beta testers**: open a ticket on Discord to gain access to **WIP** builds.  
 
 ---
 
 ## 11. FAQ
 
 **Q: Does Heltec V3 work?**  
-A: No, V3 uses **SX1262** → not supported.  
-
-**Q: Can I add HTTPS or login?**  
-A: No, the ESP32 is not powerful enough. Use network-level security (e.g. IoT VLAN).  
+A: No, V3 usually uses **SX1262** → not supported.   
 
 **Q: Can I control multiple screens at once?**  
-A: Yes, via Home Assistant automations and MQTT. Ensure correct timing is configured for each screen.  
+A: Yes, via Home Assistant automations and MQTT. Ensure correct timing is configured per screen.  
 
 **Q: Do I need physical access to the screens?**  
-A: No, you can pair them through the remote.  
+A: No, you can also pair them via the remote.  
 
 ---
 
