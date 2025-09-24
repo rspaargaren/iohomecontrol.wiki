@@ -18,7 +18,7 @@ This page collects experiences and tips from the community (Discord/GitHub) to h
    ```
    In PlatformIO: *Build* → *Upload*.  
 3. **WiFi & Web**: connect to your WiFi and open the ESP32 IP address in your browser.  
-4. **Pairing**: add a device, set your screen in pair mode, and run `add XXXX` (XXXX = detected ID).  
+4. **Pairing**: add a device, set your screen in pair mode, and pair the device in the screen settings page 
 
 ---
 
@@ -58,8 +58,10 @@ The project only works with ESP32 boards featuring an **SX1276 LoRa chip**.
 2. **Open the project in VS Code (PlatformIO)**  
 3. **Check `platformio.ini`** (correct board selection)  
 4. **Flash the firmware to the board**  
-   - PlatformIO: *Build* → *Upload*  
-5. **Enter WiFi configuration** via the web interface (after first boot)  
+   - PlatformIO: *Build* → *Upload*
+5. **Flash the filesystem to the board**
+   - PlatformIO: build filesystem -> upload
+6. **Enter WiFi configuration** via the web interface (after first boot)  
 
 ---
 
