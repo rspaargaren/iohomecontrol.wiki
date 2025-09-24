@@ -1,3 +1,5 @@
+[☕ Steun het project op BuyMeACoffee](https://buymeacoffee.com/dyna_mite)
+
 # IO-Homecontrol ESP32 Project – Help & Getting Started
 
 Welkom bij het **IO-Homecontrol ESP32 project**!  
@@ -63,18 +65,18 @@ Het project werkt alleen met ESP32 boards met **SX1276 LoRa chip**.
 
 ## 4. Webinterface
 
-Na het verbinden met je WiFi kun je via het IP-adres van de ESP32 of via Miopenio.local de webinterface openen.
+Na het verbinden met je WiFi kun je via het IP-adres van de ESP32 de webinterface openen.
 
 ### Mogelijkheden
 - Devices (screens/rolluiken) **toevoegen**, **bewerken**, **verwijderen**  
 - Screens **koppelen/ontkoppelen** (LINK/UNLINK)  
-- **Remotes** (afstandsbedieningen) toevoegen en aan devices linken 
+- **Remotes** (afstandsbedieningen) toevoegen en aan devices linken (WIP)  
 - **MQTT-instellingen** configureren  
 - **Backup/Restore** van configuratie (JSON)  
 
 ### Beperkingen
 - **HTTPS** niet ondersteund (te zwaar voor ESP32)  
-- **Geen login** (ontworpen voor lokaal LAN-gebruik)  
+- **Geen login** (ontworpen voor LAN-gebruik)  
 
 > Tip: Plaats het device in een *gesloten IoT-VLAN* en beperk toegang via je router/firewall.
 
@@ -84,7 +86,11 @@ Na het verbinden met je WiFi kun je via het IP-adres van de ESP32 of via Miopeni
 
 1. **Voeg een nieuw device toe** in de webinterface.  
 2. Zet je screen in **pair mode** met de fysieke afstandsbediening (klein knopje achterop; screen beweegt kort op/neer).  
-3. Klik op het wieltje in je nieuwe device en pair het device. Het screen beweegt nu wederom kort op/neer. 
+3. Voer in de terminal of webinterface het commando uit:  
+   ```bash
+   add XXXX
+   ```
+   waarbij `XXXX` het ID is dat de ESP32 detecteert.  
 4. Klaar – de screen is gekoppeld.
 
 ---
@@ -94,9 +100,11 @@ Na het verbinden met je WiFi kun je via het IP-adres van de ESP32 of via Miopeni
 Het koppelen van remotes zorgt ervoor dat statuswijzigingen door handbediening ook in Home Assistant zichtbaar worden.
 
 **Stappen**  
-1. Druk op een knop van de fysieke remote zodat het **ID** wordt gedetecteerd.  
+1. Druk op knoppen van de fysieke remote zodat het **ID** wordt gedetecteerd.  
 2. Voeg de remote toe in de webinterface.  
 3. Open het **tandwiel** bij de remote, kies een **device** en klik **LINK**.  
+
+> ⚠️ De remotes-UI is **WIP**. Er kunnen (tijdelijk) bugs zijn bij opslaan/verwijderen of bij het tonen van de *device select*-lijst.
 
 ---
 
@@ -139,7 +147,7 @@ Het koppelen van remotes zorgt ervoor dat statuswijzigingen door handbediening o
 
 ## 10. Community & Support
 
-- **Discord**: actief voor feedback, hulp en beta-tests.  <https://discord.gg/DVMYKebZSs>
+- **Discord**: actief voor feedback, hulp en beta-tests.  
 - **GitHub Issues**: meld bugs of feature requests via: <https://github.com/rspaargaren/iohomecontrol/issues>  
 - **Beta testers**: maak een ticket op Discord om toegang te krijgen tot **WIP** builds.  
 
@@ -148,7 +156,10 @@ Het koppelen van remotes zorgt ervoor dat statuswijzigingen door handbediening o
 ## 11. Veelgestelde Vragen (FAQ)
 
 **Q: Werkt Heltec V3?**  
-A: Nee, V3 gebruikt vaak **SX1262** → niet ondersteund.   
+A: Nee, V3 gebruikt vaak **SX1262** → niet ondersteund.  
+
+**Q: Kan ik HTTPS of login toevoegen?**  
+A: Nee, ESP32 is daar niet krachtig genoeg voor. Gebruik netwerkbeveiliging (bijv. IoT VLAN).  
 
 **Q: Kan ik meerdere screens tegelijk aansturen?**  
 A: Ja, via Home Assistant automatiseringen en MQTT. Zorg wel dat de timing per screen correct is ingesteld.  
