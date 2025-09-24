@@ -16,9 +16,10 @@ Deze pagina bundelt ervaringen en tips vanuit de community (Discord/GitHub), zod
    ```bash
    git clone https://github.com/rspaargaren/iohomecontrol
    ```
-   In PlatformIO: *Build* → *Upload*.  
+   In PlatformIO: *Build* → *Upload*.
+   In PlatformIO: Build file system & upload
 3. **WiFi & Web**: verbind met je WiFi en open het IP van de ESP32 in je browser.  
-4. **Koppelen**: voeg een device toe, zet je screen in pair mode en voer `add XXXX` uit (XXXX = gedetecteerd ID).  
+4. **Koppelen**: voeg een device toe, zet je screen in pair mode en voeg deze bij device settings toe.
 
 ---
 
@@ -58,8 +59,10 @@ Het project werkt alleen met ESP32 boards met **SX1276 LoRa chip**.
 2. **Open het project in VS Code (PlatformIO)**  
 3. **Controleer `platformio.ini`** (juiste boardselectie)  
 4. **Flash de firmware naar het board**  
-   - PlatformIO: *Build* → *Upload*  
-5. **Voer WiFi-configuratie in** via de webinterface (na eerste opstart)  
+   - PlatformIO: *Build* → *Upload*
+5. **Flash de filesystem naar het board**
+   - PlatformIO: Build filesystem -> upload filesystem
+6. **Voer WiFi-configuratie in** via de webinterface (na eerste opstart)  
 
 ---
 
